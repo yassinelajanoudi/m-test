@@ -1,0 +1,36 @@
+{
+  "page_width": 480,
+  "page_height": 640,
+  "source_language": "es",
+  "target_language": "en",
+  "regions": [
+    {
+      "id": "r1",
+      "source_text": "HOLA",
+      "translated_text": "HELLO",
+      "language": "es",
+      "confidence": 0.99,
+      "region_type": "speech_bubble",
+      "replace": true,
+      "bbox": [130, 130, 170, 55],
+      "erase_polygon": [[130, 130], [300, 130], [300, 185], [130, 185]],
+      "placement_polygon": [[130, 130], [300, 130], [300, 185], [130, 185]],
+      "rotation_deg": 0,
+      "text_direction": "horizontal",
+      "text_alignment_guess": "center",
+      "style_guess": {
+        "all_caps": false,
+        "bold": false,
+        "italic": false,
+        "outline": false,
+        "serif": false,
+        "comic_style": true,
+        "fill_color": "#000000",
+        "stroke_color": "#ffffff",
+        "stroke_width": 0
+      },
+      "background_hint": "white_bubble",
+      "notes": ""
+    }
+  ]
+}

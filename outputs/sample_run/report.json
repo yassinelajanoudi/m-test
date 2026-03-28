@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "dimension_match": true,
+  "composition_match": true,
+  "bottom_preserved": true,
+  "outside_mask_changes_detected": false,
+  "changed_pixel_ratio_outside_masks": 0.00025390625,
+  "replaced_region_ids": [
+    "r1",
+    "r2"
+  ],
+  "unresolved_region_ids": [],
+  "notes": []
+}

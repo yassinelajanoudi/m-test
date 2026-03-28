@@ -1,0 +1,36 @@
+ocr_provider: "dummy"
+translator_provider: "rule_based"
+allow_dummy_ocr_fallback: false
+source_language: "es"
+target_language: "en"
+mask_padding_px: 2
+mask_min_component_area: 8
+mask_refine_threshold: 210
+max_outside_mask_diff_ratio: 0.0005
+outside_mask_pixel_tolerance: 16
+render:
+  default_fill: "#111111"
+  default_stroke: "#ffffff"
+  default_stroke_width: 2
+  min_font_size: 12
+  max_font_size: 42
+  polygon_inset_px: 6
+  line_spacing: 1.15
+font:
+  speech_bubble: ""
+  thought_bubble: ""
+  caption_box: ""
+  free_text: ""
+restoration:
+  mode: "telea"
+  radius: 3
+  white_fill_threshold: 235
+  texture_std_threshold: 12.0
+validation:
+  bottom_strip_ratio: 0.02
+  heatmap_threshold: 10
+debug:
+  save_overlays: true
+  save_masks: true
+  save_restoration_previews: true
+  save_diff_heatmap: true

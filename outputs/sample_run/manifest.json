@@ -1,0 +1,142 @@
+{
+  "page_width": 480,
+  "page_height": 640,
+  "source_language": "es",
+  "target_language": "en",
+  "regions": [
+    {
+      "id": "r1",
+      "source_text": "HOLA",
+      "translated_text": "",
+      "language": "es",
+      "confidence": 0.99,
+      "region_type": "caption_box",
+      "replace": true,
+      "bbox": [
+        130,
+        130,
+        171,
+        56
+      ],
+      "erase_polygon": [
+        [
+          130,
+          130
+        ],
+        [
+          301,
+          130
+        ],
+        [
+          301,
+          186
+        ],
+        [
+          130,
+          186
+        ]
+      ],
+      "placement_polygon": [
+        [
+          130,
+          130
+        ],
+        [
+          301,
+          130
+        ],
+        [
+          301,
+          186
+        ],
+        [
+          130,
+          186
+        ]
+      ],
+      "rotation_deg": 0.0,
+      "text_direction": "horizontal",
+      "text_alignment_guess": "left",
+      "style_guess": {
+        "all_caps": false,
+        "bold": false,
+        "italic": false,
+        "outline": false,
+        "serif": false,
+        "comic_style": true,
+        "fill_color": "#000000",
+        "stroke_color": "#ffffff",
+        "stroke_width": 0
+      },
+      "background_hint": "light_caption",
+      "notes": ""
+    },
+    {
+      "id": "r2",
+      "source_text": "GRACIAS",
+      "translated_text": "",
+      "language": "es",
+      "confidence": 0.98,
+      "region_type": "caption_box",
+      "replace": true,
+      "bbox": [
+        100,
+        430,
+        226,
+        56
+      ],
+      "erase_polygon": [
+        [
+          100,
+          430
+        ],
+        [
+          326,
+          430
+        ],
+        [
+          326,
+          486
+        ],
+        [
+          100,
+          486
+        ]
+      ],
+      "placement_polygon": [
+        [
+          100,
+          430
+        ],
+        [
+          326,
+          430
+        ],
+        [
+          326,
+          486
+        ],
+        [
+          100,
+          486
+        ]
+      ],
+      "rotation_deg": 0.0,
+      "text_direction": "horizontal",
+      "text_alignment_guess": "left",
+      "style_guess": {
+        "all_caps": false,
+        "bold": false,
+        "italic": false,
+        "outline": false,
+        "serif": false,
+        "comic_style": true,
+        "fill_color": "#000000",
+        "stroke_color": "#ffffff",
+        "stroke_width": 0
+      },
+      "background_hint": "gradient_or_art",
+      "notes": ""
+    }
+  ]
+}
