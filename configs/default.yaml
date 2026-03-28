@@ -1,6 +1,8 @@
 ocr_provider: "dummy"
 translator_provider: "rule_based"
 allow_dummy_ocr_fallback: false
+huggingface_model_name: "Helsinki-NLP/opus-mt-es-en"
+huggingface_device: -1
 source_language: "es"
 target_language: "en"
 mask_padding_px: 2

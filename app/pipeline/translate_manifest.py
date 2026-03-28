@@ -8,6 +8,7 @@ from app.core.manifest import load_manifest, save_manifest
 from app.core.models import Manifest
 from app.providers.translator.base import TranslatorProvider
 from app.providers.translator.deepl_provider import DeepLTranslator
+from app.providers.translator.huggingface_provider import HuggingFaceTranslator
 from app.providers.translator.openai_provider import OpenAITranslator
 from app.providers.translator.rule_based import RuleBasedTranslator
 
@@ -22,6 +23,11 @@ def get_translator(config: AppConfig) -> TranslatorProvider:
         return OpenAITranslator()
     if provider == "deepl":
         return DeepLTranslator()
+    if provider in {"huggingface", "hf"}:
+        return HuggingFaceTranslator(
+            model_name=config.huggingface_model_name,
+            device=config.huggingface_device,
+        )
     raise ValueError(f"Unsupported translator provider: {config.translator_provider}")
 
 

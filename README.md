@@ -19,7 +19,7 @@ That makes the system much safer for production localization workflows where pan
 
 - Deterministic single-page localization pipeline
 - Pluggable OCR providers: `dummy`, `easyocr`, `paddleocr`, `tesseract`
-- Pluggable translators: `rule_based`, `openai`, `deepl`
+- Pluggable translators: `rule_based`, `huggingface`, `openai`, `deepl`
 - JSON manifest as the contract between stages
 - FastAPI service
 - Streamlit review UI
@@ -109,6 +109,70 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -e .[dev]
 ```
+
+Optional extras:
+
+```powershell
+pip install -e .[dev,ocr]
+pip install -e .[dev,hf]
+```
+
+## Install Tesseract
+
+Tesseract has two required parts:
+
+- the OCR engine itself
+- the language data files, including Spanish `spa`
+
+Official docs: Tesseract installation docs at `tesseract-ocr.github.io/tessdoc/Installation.html`
+
+Windows:
+
+1. Install Tesseract using the Windows installer referenced by the Tesseract project from UB Mannheim.
+2. Make sure the install path is on `PATH`, usually `C:\Program Files\Tesseract-OCR`.
+3. Verify the install:
+
+```powershell
+tesseract --version
+tesseract --list-langs
+```
+
+4. Confirm `spa` appears in `--list-langs`. If it does not, install or copy the Spanish traineddata file into the `tessdata` folder.
+5. Install the Python wrapper:
+
+```powershell
+pip install pytesseract
+```
+
+Linux:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y tesseract-ocr tesseract-ocr-spa
+pip install pytesseract
+```
+
+macOS with Homebrew:
+
+```bash
+brew install tesseract
+brew install tesseract-lang
+pip install pytesseract
+```
+
+After that, switch OCR config:
+
+```yaml
+ocr_provider: "tesseract"
+```
+
+If you run:
+
+```powershell
+tesseract --list-langs
+```
+
+and only see `eng` and `osd`, Spanish OCR will not work yet.
 
 ## CLI
 
@@ -205,6 +269,50 @@ Set providers in `configs/default.yaml`:
 ocr_provider: dummy
 translator_provider: rule_based
 ```
+
+For a real local OCR + translation setup:
+
+```yaml
+ocr_provider: "tesseract"
+translator_provider: "huggingface"
+huggingface_model_name: "Helsinki-NLP/opus-mt-es-en"
+huggingface_device: -1
+```
+
+## Hugging Face Translation
+
+The project now supports a Hugging Face translation backend in [huggingface_provider.py](./app/providers/translator/huggingface_provider.py).
+
+Install the optional translation stack:
+
+```powershell
+pip install -e .[hf]
+```
+
+Recommended default Spanish-to-English model for the MVP:
+
+- `Helsinki-NLP/opus-mt-es-en`
+
+That model is a practical fit for short bubble and caption text and is easy to swap later through config.
+
+Example config:
+
+```yaml
+translator_provider: "huggingface"
+huggingface_model_name: "Helsinki-NLP/opus-mt-es-en"
+huggingface_device: -1
+```
+
+`huggingface_device` values:
+
+- `-1` for CPU
+- `0` for the first CUDA GPU
+
+Notes:
+
+- the first run downloads model weights from Hugging Face
+- local translation quality depends on the chosen model
+- long comic text should still be reviewed manually for fit and tone
 
 Optional providers are abstracted behind interfaces. If a dependency is missing, the provider raises an actionable error and you can switch back to the default deterministic provider.
 

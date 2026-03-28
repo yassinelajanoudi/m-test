@@ -40,6 +40,8 @@ class AppConfig(BaseModel):
     ocr_provider: str = "dummy"
     translator_provider: str = "rule_based"
     allow_dummy_ocr_fallback: bool = False
+    huggingface_model_name: str = "Helsinki-NLP/opus-mt-es-en"
+    huggingface_device: int = -1
     source_language: str = "es"
     target_language: str = "en"
     mask_padding_px: int = 2

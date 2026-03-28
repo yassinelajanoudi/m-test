@@ -36,6 +36,11 @@ llm = [
 deepl = [
   "deepl>=1.18.0",
 ]
+hf = [
+  "transformers>=4.44.0",
+  "sentencepiece>=0.2.0",
+  "torch>=2.4.0",
+]
 
 [project.scripts]
 comic-localizer = "app.main:main"
